@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edris Rashidi Cloud</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #1a0033 0%, #09011a 70%, #030008 100%);
+            color: #ffffff;
+            padding: 30px 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(34, 0, 68, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+        }
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #c77dff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        header p {
+            color: #cca4ff;
+            font-size: 1.1rem;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .game-card {
+            background: linear-gradient(145deg, #2a004d, #1a0033);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(224, 170, 255, 0.8);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.3);
+        }
+        .game-thumb {
+            height: 120px;
+            background-color: #0d011a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+        }
+        .game-info {
+            padding: 15px;
+            text-align: center;
+            background: rgba(16, 0, 43, 0.85);
+            border-top: 1px solid rgba(157, 78, 221, 0.15);
+        }
+        .game-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e0aaff;
+        }
+        .arcade-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 1, 15, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .arcade-container {
+            width: 92%;
+            max-width: 1200px;
+            height: 85vh;
+            background: #10002b;
+            border: 2px solid #9d4edd;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .arcade-header {
+            background: #240046;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+        }
+        .arcade-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .close-arcade-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .game-frame-wrapper {
+            flex-grow: 1;
+            width: 100%;
+            height: 100%;
+        }
+        .game-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>EDRIS RASHIDI CLOUD</h1>
+        <p>Quantum Virtual Arcade Portal — 50 Cores Active</p>
+    </header>
+
+    <div class="grid-container" id="games-grid"></div>
+
+    <div class="arcade-overlay" id="arcadeOverlay">
+        <div class="arcade-container">
+            <div class="arcade-header">
+                <div class="arcade-title" id="activeGameTitle">Loading Core Engine...</div>
+                <button class="close-arcade-btn" onclick="closeGameArena()">✕ CLOSE GAME</button>
+            </div>
+            <div class="game-frame-wrapper">
+                <iframe id="arcadeFrame" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gameBases = [
+            { name: "Drift Hunters", emoji: "🏎️", url: "https://gamedistribution.com" },
+            { name: "Snow Rider", emoji: "🛷", url: "https://gamedistribution.com" },
+            { name: "Friday N. Funkin", emoji: "🎤", url: "https://gamedistribution.com" },
+            { name: "Level 67 Arena", emoji: "📐", url: "https://gamedistribution.com" },
+            { name: "Basket Random", emoji: "🏀", url: "https://gamedistribution.com" },
+            { name: "Death Run Royale", emoji: "💀", url: "https://gamedistribution.com" },
+            { name: "Soccer Striker 2026", emoji: "⚽", url: "https://gamedistribution.com" },
+            { name: "Forest Survival 3D", emoji: "🪓", url: "https://gamedistribution.com" },
+            { name: "Shrek Escape Dash", emoji: "👹", url: "https://gamedistribution.com" },
+            { name: "Rocket Goal Ball", emoji: "🚀", url: "https://gamedistribution.com" },
+            { name: "Mad Pursuit Chase", emoji: "🚓", url: "https://gamedistribution.com" },
+            { name: "Dune Dash Runner", emoji: "☄️", url: "https://gamedistribution.com" }
+        ];
+
+        const grid = document.getElementById('games-grid');
+
+        for (let i = 1; i <= 50; i++) {
+            let baseGame = gameBases[(i - 1) % gameBases.length];
+            let title = `${baseGame.name} Proxy-${i}`;
+            
+            let card = document.createElement('div');
+            card.className = 'game-card';
+            card.onclick = function() { launchGameArena(title, baseGame.url); };
+            
+            card.innerHTML = `
+                <div class="game-thumb">${baseGame.emoji}</div>
+                <div class="game-info"><div class="game-name">${title}</div></div>
+            `;
+            grid.appendChild(card);
+        }
+
+        function launchGameArena(name, gameUrl) {
+            document.getElementById('activeGameTitle').innerText = "🎮 STREAMING: " + name;
+            document.getElementById('arcadeFrame').src = gameUrl; 
+            document.getElementById('arcadeOverlay').style.display = 'flex';
+        }
+
+        function closeGameArena() {
+            document.getElementById('arcadeOverlay').style.display = 'none';
+            document.getElementById('arcadeFrame').src = ""; 
+        }
+    </script>
+</body>
+</html>
